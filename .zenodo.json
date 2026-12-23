@@ -1,0 +1,40 @@
+{
+  "title": "Machine-Encoded Care: UPS-BMP Ontology and Alignment Engine",
+  "upload_type": "software",
+  "language": "eng",
+  "license": "GPL-3.0-or-later",
+  "access_right": "open",
+  "version": "v1.0.0",
+  "description": "<p>Reference implementation for <i>Machine-Encoded Care: An Ontology of UPS Best Management Practices and Its Alignment with Explainable Data-Driven Alerts</i> (DOI <a href=\"https://doi.org/10.5281/zenodo.25333960\">10.5281/zenodo.25333960</a>).</p><p>Contains the UPS-BMP OWL 2 ontology of six auditable best-management practices, the rule engine that implements them, the explainable risk model used as the comparison lens, and the day-level alignment analysis. Includes 61 tests that run without the observation data.</p><p><b>The observation dataset is not included and cannot be.</b> It was derived from facility network-management-card event logs under a data agreement that prohibits redistribution. See docs/DATA_ACCESS.md in the repository for what is and is not reproducible.</p>",
+  "keywords": [
+    "ontology",
+    "OWL2",
+    "uninterruptible power supply",
+    "predictive maintenance",
+    "explainable AI",
+    "condition monitoring",
+    "data quality"
+  ],
+  "creators": [
+    {
+      "person": {
+        "name": "Gankarch, Trevor",
+        "orcid": "0009-0005-1241-3464"
+      }
+    },
+    {
+      "person": {
+        "name": "Liu, Fei Tony"
+      }
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25333960",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "version": ""
+    }
+  ],
+  "notes": "Software release of the UPS-BMP ontology and alignment engine. The companion preprint is DOI 10.5281/zenodo.25333960; the observation dataset behind its Table II and Table III is private under a data agreement and is deliberately not part of this release."
+}

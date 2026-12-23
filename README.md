@@ -34,7 +34,7 @@ runs:
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 61 tests, no data needed
+pytest                                    # 72 tests, no data needed
 python scripts/run_alignment.py --synthetic   # schema-correct demo
 python scripts/run_alignment.py --stress      # all six practices provoked
 python -m upsbmp.ontology                     # dump the declared spec
@@ -71,7 +71,7 @@ src/upsbmp/
   alignment.py              the four-way day split and Jaccard
   data.py                   loading, schema, and the private-data situation
 scripts/run_alignment.py    reproduces Table II and Table III
-tests/                      61 tests on hand-built fixtures with known answers
+tests/                      72 tests on hand-built fixtures with known answers
 results/alignment_expected.json   the published numbers, as a fixture
 docs/DATA_ACCESS.md         what is and is not reproducible, and why
 ```
@@ -156,4 +156,7 @@ Split, deliberately:
 
 - [Zenodo record](https://zenodo.org/records/25333960) — the preprint, the TTL,
   and the alignment engine as published
+- [docs/ZENODO_RELEASE.md](docs/ZENODO_RELEASE.md) — archiving this repo on
+  Zenodo via GitHub: what it links, what it does not, and why the linking step
+  has to be done in a browser
 - `trevoragankarch/bms-on-battery-hourly-ml-v2` — the companion dataset (private)

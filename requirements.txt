@@ -7,3 +7,7 @@ scikit-learn>=1.3
 # built-in line reader otherwise, so the test suite does not require it.
 # Install it to validate the TTL with a real parser:
 #   pip install rdflib
+
+# Tests only. tests/test_metadata.py skips rather than fails without it, but it
+# is the check that keeps .zenodo.json and CITATION.cff telling the same story.
+PyYAML>=6.0

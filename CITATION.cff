@@ -1,13 +1,27 @@
 cff-version: 1.2.0
-message: "Cite the preprint, not this repository."
-title: "Machine-Encoded Care: An Ontology of UPS Best Management Practices and Its Alignment with Explainable Data-Driven Alerts"
+message: "Cite the preprint; cite this software release by its own DOI."
+title: "Machine-Encoded Care: UPS-BMP Ontology and Alignment Engine"
+abstract: >-
+  Reference implementation of the UPS-BMP OWL 2 ontology of six auditable
+  best-management practices for stationary UPS installations, the rule engine
+  that implements them, and the day-level alignment analysis against explainable
+  data-driven alerts. The observation dataset is not included: it is private
+  under a data agreement.
 authors:
   - name: "Gankarch, Trevor"
     orcid: "https://orcid.org/0009-0005-1241-3464"
   - name: "Liu, Fei Tony"
-doi: "10.5281/zenodo.25333960"
-url: "https://zenodo.org/records/25333960"
-year: 2026
-type: preprint
+version: "v1.0.0"
+date-released: "2026-12-23"
 repository-code: "https://github.com/TrevorGankarch/Machine-Encoded-Care-An-Ontology-of-UPS-Best-Management-Practices"
 license: GPL-3.0-or-later
+type: software
+preferred-citation:
+  type: preprint
+  title: "Machine-Encoded Care: An Ontology of UPS Best Management Practices and Its Alignment with Explainable Data-Driven Alerts"
+  authors:
+    - name: "Gankarch, Trevor"
+      orcid: "https://orcid.org/0009-0005-1241-3464"
+    - name: "Liu, Fei Tony"
+  doi: "10.5281/zenodo.25333960"
+  year: 2026
