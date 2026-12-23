@@ -1,0 +1,18 @@
+# The observation table is private and must never be committed.
+# See docs/DATA_ACCESS.md — it left the facility under a data agreement that
+# says keep private, do not publish or redistribute.
+data/
+*.csv
+!results/*.csv
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+.env
+*.env
+*token*
+.DS_Store

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the preprint, not this repository."
+title: "Machine-Encoded Care: An Ontology of UPS Best Management Practices and Its Alignment with Explainable Data-Driven Alerts"
+authors:
+  - name: "Gankarch, Trevor"
+    orcid: "https://orcid.org/0009-0005-1241-3464"
+  - name: "Liu, Fei Tony"
+doi: "10.5281/zenodo.25333960"
+url: "https://zenodo.org/records/25333960"
+year: 2026
+type: preprint
+repository-code: "https://github.com/TrevorGankarch/Machine-Encoded-Care-An-Ontology-of-UPS-Best-Management-Practices"
+license: GPL-3.0-or-later

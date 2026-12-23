@@ -1,0 +1,80 @@
+@prefix : <https://kumulcloud.dev/ont/ups-bmp#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://kumulcloud.dev/ont/ups-bmp> a owl:Ontology ;
+    dcterms:title "UPS Best-Management-Practices Ontology (UPS-BMP)"@en ;
+    dcterms:description "Machine-executable best-management practices for stationary UPS installations, derived from IEC 62040-3 performance/test framing, IEEE 1188 battery care practice, IEEE 1159 power-quality monitoring and ISO 55000 asset-management principles. Thresholds are declared as explicit, configurable practice parameters, not as clauses of the cited standards."@en ;
+    dcterms:creator "T. Gankarch, F. T. Liu" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+##########
+# Classes
+##########
+:Practice a owl:Class ;
+    rdfs:comment "A machine-checkable best-management practice."@en .
+:PracticeParameter a owl:Class ;
+    rdfs:comment "A named, configurable threshold governing a practice."@en .
+:Observation a owl:Class ;
+    rdfs:comment "An hourly observation derived from UPS NMC/BMS event logs."@en .
+:Violation a owl:Class ;
+    rdfs:comment "A practice firing against observations."@en .
+:DataDrivenAlert a owl:Class ;
+    rdfs:comment "A model-generated risk flag (e.g., top-k predicted on-battery risk)."@en .
+:AlignmentCase a owl:Class ;
+    rdfs:comment "The joint state of a day under both lenses: concordant, practice-only, or model-only."@en .
+
+##############
+# Practices (parameters are OUR recommendations, tunable per site)
+##############
+:BMP01_ExcessiveTransferFrequency a :Practice ;
+    :check "transfers_per_day > :maxTransfersPerDay" ;
+    :grounding "Battery-cycle wear practice; IEC 62040-3 performance framing; IEEE 1188 testing cadence." ;
+    :hasParameter :maxTransfersPerDay .
+
+:BMP02_UnattendedHourTransfer a :Practice ;
+    :check "on_battery_hour AND hour_local IN [0,5]" ;
+    :grounding "Scheduled transfer tests belong in attended maintenance windows." ;
+    :hasParameter :unattendedWindowStart , :unattendedWindowEnd .
+
+:BMP03_ProlongedOnBattery a :Practice ;
+    :check "consecutive_on_battery_hours >= :maxConsecutiveOnBatteryHours" ;
+    :grounding "Deep/long discharges stress VRLA/vented strings; recovery-charge practice." ;
+    :hasParameter :maxConsecutiveOnBatteryHours .
+
+:BMP04_PowerQualityBurst a :Practice ;
+    :check "non_ob_event_rows >= :pqBurstPerHour" ;
+    :grounding "IEEE 1159 monitoring practice: bursts of mains-side events warrant investigation." ;
+    :hasParameter :pqBurstPerHour .
+
+:BMP05_AlarmTransfer a :Practice ;
+    :check "on_battery_alarm_rows >= 1" ;
+    :grounding "Any alarm-severity transfer implies an abnormal condition; inspect." .
+
+:BMP06_MissingExercise a :Practice ;
+    :check "consecutive_days_without_on_battery >= :exerciseIntervalDays" ;
+    :grounding "Periodic exercise/testing cadence (IEEE 1188 practice family): absence of any transfer is itself a finding." ;
+    :hasParameter :exerciseIntervalDays .
+
+####################
+# Parameters (defaults used in the companion study)
+####################
+:maxTransfersPerDay a :PracticeParameter ; :defaultValue 4 ; :unit "transfers/day" .
+:unattendedWindowStart a :PracticeParameter ; :defaultValue 0 ; :unit "hour_local" .
+:unattendedWindowEnd a :PracticeParameter ; :defaultValue 5 ; :unit "hour_local" .
+:maxConsecutiveOnBatteryHours a :PracticeParameter ; :defaultValue 4 ; :unit "hours" .
+:pqBurstPerHour a :PracticeParameter ; :defaultValue 5 ; :unit "events/hour" .
+:exerciseIntervalDays a :PracticeParameter ; :defaultValue 30 ; :unit "days" .
+
+##############
+# Alignment vocabulary
+##############
+:concordantDay a :AlignmentCase ; rdfs:label "BMP fired AND model flagged"@en .
+:practiceOnlyDay a :AlignmentCase ; rdfs:label "BMP fired, model silent"@en .
+:modelOnlyDay a :AlignmentCase ; rdfs:label "Model flagged, BMP silent"@en .
+
+:firesOn a owl:ObjectProperty ; rdfs:domain :Practice ; rdfs:range :Violation .
+:agreesWith a owl:ObjectProperty ; rdfs:domain :Violation ; rdfs:range :DataDrivenAlert .

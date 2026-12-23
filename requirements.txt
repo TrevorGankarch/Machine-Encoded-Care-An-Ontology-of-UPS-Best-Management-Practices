@@ -1,0 +1,9 @@
+# Runtime
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+
+# Optional. `upsbmp.ontology` uses rdflib when available and falls back to a
+# built-in line reader otherwise, so the test suite does not require it.
+# Install it to validate the TTL with a real parser:
+#   pip install rdflib
