@@ -147,3 +147,38 @@ def test_permutation_audit_output_is_well_formed():
     assert "feature" in imp.columns and "mean_prauc_drop" in imp.columns
     assert set(imp["feature"]) == set(d["features"])
     assert imp["mean_prauc_drop"].is_monotonic_decreasing
+
+def test_readme_demo_numbers_match_a_live_run():
+    """
+    The README quotes Jaccard and PR-AUC for `--synthetic`. It quoted 0.056 and
+    0.118 until a generator fix moved them to 0.093 and 0.039, and nothing
+    noticed because nothing compared them.
+
+    A documentation number that no test reads is a guess that hasn't expired yet.
+    """
+    import re
+    from pathlib import Path
+
+    from upsbmp import alignment as al, practices as pr
+
+    df = pr.prepare(data.synthetic_frame())
+    v = pr.evaluate(df)
+    bmp = {k: set(df.loc[m, "date"]) for k, m in v.items()}
+    flag, diag = model.flag_hours(df)
+    a = al.align_over_days(df["date"], bmp, set(df.loc[flag, "date"]))
+
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text()
+    # Scope to the paragraph that describes the demo. The README also quotes the
+    # *published* Jaccard and PR-AUC elsewhere, and comparing the live demo
+    # against those would be exactly the confusion this test exists to prevent.
+    para = re.search(r"`--synthetic` reproduces.*?(?=\n\n|\Z)", readme, re.S)
+    assert para, "README no longer has a `--synthetic` reproduces paragraph"
+    block = para.group(0)
+
+    for label, live in (("Jaccard", a.jaccard), ("PR-AUC", diag["mean_pr_auc"])):
+        m = re.search(rf"{label}[^0-9]*([01]\.\d{{3}})", block)
+        if not m:
+            continue
+        assert abs(float(m.group(1)) - live) < 5e-4, (
+            f"README quotes {label} {m.group(1)}, live run gives {live:.3f}. "
+            "Either fix the README or the code, not neither.")

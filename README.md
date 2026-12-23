@@ -34,15 +34,19 @@ runs:
 
 ```bash
 pip install -r requirements.txt
-pytest                                    # 60 tests, no data needed
+pytest                                    # 61 tests, no data needed
 python scripts/run_alignment.py --synthetic   # schema-correct demo
 python scripts/run_alignment.py --stress      # all six practices provoked
 python -m upsbmp.ontology                     # dump the declared spec
 ```
 
-`--synthetic` reproduces the *shape* of the published result (low Jaccard,
-BMP06 dominant, PR-AUC near the published 0.121) without reproducing any of it.
-It is labelled loudly on every run for that reason.
+`--synthetic` reproduces the *qualitative* shape of the published result and
+nothing more. BMP06 dominates (40 of 48 practice days), the Jaccard is low
+(0.093 against 0.048 published), and practice-only findings swamp the rest
+(~90% against the published 94%). The model's PR-AUC does **not** come close —
+0.039 against 0.121 — because a random generator has no facility, no grid and no
+weather, and there is no reason to expect it to. Every run prints a banner saying
+so. Do not quote these numbers as a reproduction.
 
 ## With the data
 
@@ -67,7 +71,7 @@ src/upsbmp/
   alignment.py              the four-way day split and Jaccard
   data.py                   loading, schema, and the private-data situation
 scripts/run_alignment.py    reproduces Table II and Table III
-tests/                      60 tests on hand-built fixtures with known answers
+tests/                      61 tests on hand-built fixtures with known answers
 results/alignment_expected.json   the published numbers, as a fixture
 docs/DATA_ACCESS.md         what is and is not reproducible, and why
 ```
